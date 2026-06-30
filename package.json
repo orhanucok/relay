@@ -1,0 +1,37 @@
+{
+  "name": "relay",
+  "version": "0.1.0",
+  "description": "MCP server that delegates tasks to free LLM providers",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "relay": "./dist/bin/relay.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "dev": "tsc --watch",
+    "start": "node dist/src/index.js",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "test:delegate": "node dist/bin/test-delegate.js",
+    "init": "node dist/bin/relay.js init"
+  },
+  "files": [
+    "dist/",
+    "agents/",
+    "skills/",
+    "relay.config.json",
+    ".env.example"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  }
+}

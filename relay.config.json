@@ -1,0 +1,112 @@
+{
+  "providers": {
+    "groq": {
+      "name": "Groq",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "apiKeyEnv": "GROQ_API_KEY",
+      "models": [
+        {
+          "id": "llama-3.1-8b-instant",
+          "name": "Llama 3.1 8B Instant",
+          "contextWindow": 131072,
+          "maxTokens": 4096,
+          "benchmark": { "coding": 0.45, "logic": 0.50, "instruction": 0.60 }
+        },
+        {
+          "id": "llama-3.3-70b-versatile",
+          "name": "Llama 3.3 70B Versatile",
+          "contextWindow": 131072,
+          "maxTokens": 4096,
+          "benchmark": { "coding": 0.65, "logic": 0.70, "instruction": 0.75 }
+        }
+      ]
+    },
+    "gemini": {
+      "name": "Google Gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "models": [
+        {
+          "id": "gemini-2.0-flash",
+          "name": "Gemini 2.0 Flash",
+          "contextWindow": 1048576,
+          "maxTokens": 8192,
+          "benchmark": { "coding": 0.60, "logic": 0.65, "instruction": 0.70 }
+        }
+      ]
+    },
+    "openrouter": {
+      "name": "OpenRouter (free tier)",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyEnv": "OPENROUTER_API_KEY",
+      "models": [
+        {
+          "id": "deepseek/deepseek-chat-v3-0324:free",
+          "name": "DeepSeek V3 (free)",
+          "contextWindow": 64000,
+          "maxTokens": 4096,
+          "benchmark": { "coding": 0.68, "logic": 0.72, "instruction": 0.74 }
+        },
+        {
+          "id": "meta-llama/llama-3.3-70b-instruct:free",
+          "name": "Llama 3.3 70B (free)",
+          "contextWindow": 131072,
+          "maxTokens": 4096,
+          "benchmark": { "coding": 0.65, "logic": 0.70, "instruction": 0.75 }
+        }
+      ]
+    },
+    "cerebras": {
+      "name": "Cerebras",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "apiKeyEnv": "CEREBRAS_API_KEY",
+      "models": [
+        {
+          "id": "llama-3.3-70b",
+          "name": "Llama 3.3 70B (Cerebras)",
+          "contextWindow": 65536,
+          "maxTokens": 4096,
+          "benchmark": { "coding": 0.65, "logic": 0.70, "instruction": 0.75 }
+        }
+      ]
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "models": [
+        {
+          "id": "deepseek-chat",
+          "name": "DeepSeek Chat",
+          "contextWindow": 65536,
+          "maxTokens": 8192,
+          "benchmark": { "coding": 0.70, "logic": 0.74, "instruction": 0.76 }
+        }
+      ]
+    },
+    "mistral": {
+      "name": "Mistral",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "apiKeyEnv": "MISTRAL_API_KEY",
+      "models": [
+        {
+          "id": "mistral-small-latest",
+          "name": "Mistral Small",
+          "contextWindow": 32000,
+          "maxTokens": 4096,
+          "benchmark": { "coding": 0.55, "logic": 0.60, "instruction": 0.66 }
+        }
+      ]
+    }
+  },
+  "health": {
+    "pingIntervalMs": 300000,
+    "timeoutMs": 10000
+  },
+  "delegate": {
+    "defaultTimeoutMs": 30000,
+    "defaultMaxTokens": 4096,
+    "maxRetries": 1,
+    "maxConcurrent": 4
+  }
+}
